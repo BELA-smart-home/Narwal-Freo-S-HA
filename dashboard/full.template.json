@@ -1,0 +1,1228 @@
+{
+  "views": [
+    {
+      "title": "Robot",
+      "path": "robot",
+      "type": "sections",
+      "max_columns": 2,
+      "icon": "mdi:robot-vacuum",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Narwal Freo S",
+              "icon": "mdi:robot-vacuum",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "vacuum.narwal_example_live_robot",
+              "name": "Robot",
+              "icon": "mdi:robot-vacuum",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_battery",
+              "name": "Battery",
+              "icon": "mdi:battery",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_status",
+              "name": "Robot status",
+              "icon": "mdi:robot-vacuum",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_live_docked",
+              "name": "Docked",
+              "icon": "mdi:home-import-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_live_charging",
+              "name": "Charging",
+              "icon": "mdi:battery-charging",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "**Robot unavailable.** Controls are shown again when the connection returns.",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "vacuum.narwal_example_live_robot",
+                  "state": [
+                    "unavailable",
+                    "unknown"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "shortcut",
+              "label": "Start",
+              "icon": "mdi:play",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "vacuum.start",
+                "target": {
+                  "entity_id": "vacuum.narwal_example_live_robot"
+                },
+                "confirmation": {
+                  "text": "Start cleaning?"
+                }
+              },
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "vacuum.narwal_example_live_robot",
+                  "state": [
+                    "docked",
+                    "idle"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "shortcut",
+              "label": "Resume",
+              "icon": "mdi:play",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "vacuum.start",
+                "target": {
+                  "entity_id": "vacuum.narwal_example_live_robot"
+                },
+                "confirmation": {
+                  "text": "Resume cleaning?"
+                }
+              },
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "vacuum.narwal_example_live_robot",
+                  "state": [
+                    "paused"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "shortcut",
+              "label": "Pause",
+              "icon": "mdi:pause",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "vacuum.pause",
+                "target": {
+                  "entity_id": "vacuum.narwal_example_live_robot"
+                },
+                "confirmation": {
+                  "text": "Pause cleaning?"
+                }
+              },
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "vacuum.narwal_example_live_robot",
+                  "state": [
+                    "cleaning"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "shortcut",
+              "label": "Stop",
+              "icon": "mdi:stop",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "vacuum.stop",
+                "target": {
+                  "entity_id": "vacuum.narwal_example_live_robot"
+                },
+                "confirmation": {
+                  "text": "Stop cleaning?"
+                }
+              },
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "vacuum.narwal_example_live_robot",
+                  "state": [
+                    "cleaning",
+                    "paused",
+                    "returning"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "shortcut",
+              "label": "Return to dock",
+              "icon": "mdi:home-import-outline",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "vacuum.return_to_base",
+                "target": {
+                  "entity_id": "vacuum.narwal_example_live_robot"
+                },
+                "confirmation": {
+                  "text": "Return the robot to its dock?"
+                }
+              },
+              "grid_options": {
+                "columns": 6
+              },
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "vacuum.narwal_example_live_robot",
+                  "state": [
+                    "cleaning",
+                    "paused",
+                    "idle"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Cleaning progress",
+              "icon": "mdi:chart-line",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_cleaning_progress",
+              "name": "Progress",
+              "icon": "mdi:percent",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_cleaned_area",
+              "name": "Cleaned area",
+              "icon": "mdi:floor-plan",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_cleaning_time",
+              "name": "Cleaning time",
+              "icon": "mdi:timer-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_current_room",
+              "name": "Current room",
+              "icon": "mdi:map-marker",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_error",
+              "name": "Error code",
+              "icon": "mdi:alert-circle-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_live_problem",
+              "name": "Problem",
+              "icon": "mdi:alert",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "heading",
+              "heading": "Cleaning preferences",
+              "icon": "mdi:cog",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "vacuum.narwal_example_live_robot",
+              "name": "Suction",
+              "icon": "mdi:fan",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              },
+              "state_content": [
+                "fan_speed"
+              ],
+              "features": [
+                {
+                  "type": "vacuum-fan-speed"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "select.narwal_example_live_clean_mode",
+              "name": "Cleaning mode",
+              "icon": "mdi:vacuum-outline",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              },
+              "features": [
+                {
+                  "type": "select-options"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "select.narwal_example_live_water_level",
+              "name": "Water level",
+              "icon": "mdi:water",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              },
+              "features": [
+                {
+                  "type": "select-options"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "number.narwal_example_live_clean_passes",
+              "name": "Cleaning passes",
+              "icon": "mdi:repeat",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              },
+              "features": [
+                {
+                  "type": "numeric-input",
+                  "style": "buttons"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Consumables",
+              "icon": "mdi:tools"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_base_station_dust_bag_remaining_life",
+              "name": "Dust bag",
+              "icon": "mdi:delete-outline",
+              "features": [
+                {
+                  "type": "bar-gauge",
+                  "min": 0,
+                  "max": 100
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_mop_pad_remaining_life",
+              "name": "Mop pads",
+              "icon": "mdi:water-outline",
+              "features": [
+                {
+                  "type": "bar-gauge",
+                  "min": 0,
+                  "max": 100
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_roller_brush_remaining_life",
+              "name": "Roller brush",
+              "icon": "mdi:brush",
+              "features": [
+                {
+                  "type": "bar-gauge",
+                  "min": 0,
+                  "max": 100
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_side_brush_remaining_life",
+              "name": "Side brush",
+              "icon": "mdi:fan",
+              "features": [
+                {
+                  "type": "bar-gauge",
+                  "min": 0,
+                  "max": 100
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_sensors_remaining_life",
+              "name": "Sensors",
+              "icon": "mdi:radar",
+              "features": [
+                {
+                  "type": "bar-gauge",
+                  "min": 0,
+                  "max": 100
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Last cleaning",
+              "icon": "mdi:history"
+            },
+            {
+              "type": "entities",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "name": "Latest cloud record"
+                },
+                {
+                  "type": "attribute",
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "attribute": "area_m2",
+                  "name": "Area",
+                  "suffix": " m²"
+                },
+                {
+                  "type": "attribute",
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "attribute": "elapsed_seconds",
+                  "name": "Duration",
+                  "suffix": " s"
+                },
+                {
+                  "type": "attribute",
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "attribute": "error_code",
+                  "name": "Error code"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rooms & history",
+      "path": "rooms-history",
+      "type": "sections",
+      "max_columns": 2,
+      "icon": "mdi:map",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Cleaning rooms",
+              "icon": "mdi:floor-plan",
+              "heading_style": "title"
+            },
+            {
+              "type": "markdown",
+              "content": "Room IDs are reported by the robot. Names may be numeric until segments are matched to Home Assistant areas.\n\n{% set rooms = state_attr('vacuum.narwal_example_live_robot', 'rooms') %}\n{% if rooms %}\n**Reported rooms:** {{ rooms.keys() | list | join(', ') }}\n{% else %}\nNo room data available.\n{% endif %}\n\nFreo S does not provide a live map image in this integration. Use the vacuum entity settings to map segments to HA areas.",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_current_room",
+              "name": "Current room",
+              "icon": "mdi:map-marker",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Cleaning history",
+              "icon": "mdi:history",
+              "heading_style": "title"
+            },
+            {
+              "type": "entities",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "name": "Latest cloud record"
+                },
+                {
+                  "type": "attribute",
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "attribute": "area_m2",
+                  "name": "Area",
+                  "suffix": " m²"
+                },
+                {
+                  "type": "attribute",
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "attribute": "elapsed_seconds",
+                  "name": "Duration",
+                  "suffix": " s"
+                },
+                {
+                  "type": "attribute",
+                  "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+                  "attribute": "error_code",
+                  "name": "Error code"
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_schedules",
+              "name": "Robot schedules",
+              "icon": "mdi:calendar-clock",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "history-graph",
+              "title": "Robot status history",
+              "entities": [
+                {
+                  "entity": "sensor.narwal_example_live_status",
+                  "name": "Status"
+                },
+                {
+                  "entity": "sensor.narwal_example_live_battery",
+                  "name": "Battery"
+                }
+              ],
+              "hours_to_show": 24,
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Maintenance",
+      "path": "maintenance",
+      "type": "sections",
+      "max_columns": 2,
+      "icon": "mdi:tools",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Dust bag",
+              "icon": "mdi:delete-outline"
+            },
+            {
+              "type": "gauge",
+              "entity": "sensor.narwal_example_cloud_base_station_dust_bag_remaining_life",
+              "name": "Remaining life",
+              "min": 0,
+              "max": 100,
+              "needle": true,
+              "severity": {
+                "red": 0,
+                "yellow": 20,
+                "green": 40
+              },
+              "grid_options": {
+                "columns": 12,
+                "rows": 3
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_base_station_dust_bag_remaining_hours",
+              "name": "Hours remaining",
+              "icon": "mdi:timer-sand",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_base_station_dust_bag_used_hours",
+              "name": "Hours used",
+              "icon": "mdi:timer-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_cloud_base_station_dust_bag_scheduled_maintenance_due",
+              "name": "Maintenance due",
+              "icon": "mdi:wrench-clock",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Mop pads",
+              "icon": "mdi:water-outline"
+            },
+            {
+              "type": "gauge",
+              "entity": "sensor.narwal_example_cloud_mop_pad_remaining_life",
+              "name": "Remaining life",
+              "min": 0,
+              "max": 100,
+              "needle": true,
+              "severity": {
+                "red": 0,
+                "yellow": 20,
+                "green": 40
+              },
+              "grid_options": {
+                "columns": 12,
+                "rows": 3
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_mop_pad_remaining_hours",
+              "name": "Hours remaining",
+              "icon": "mdi:timer-sand",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_mop_pad_used_hours",
+              "name": "Hours used",
+              "icon": "mdi:timer-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_cloud_mop_pad_scheduled_maintenance_due",
+              "name": "Maintenance due",
+              "icon": "mdi:wrench-clock",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Roller brush",
+              "icon": "mdi:brush"
+            },
+            {
+              "type": "gauge",
+              "entity": "sensor.narwal_example_cloud_roller_brush_remaining_life",
+              "name": "Remaining life",
+              "min": 0,
+              "max": 100,
+              "needle": true,
+              "severity": {
+                "red": 0,
+                "yellow": 20,
+                "green": 40
+              },
+              "grid_options": {
+                "columns": 12,
+                "rows": 3
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_roller_brush_remaining_hours",
+              "name": "Hours remaining",
+              "icon": "mdi:timer-sand",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_roller_brush_used_hours",
+              "name": "Hours used",
+              "icon": "mdi:timer-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_cloud_roller_brush_scheduled_maintenance_due",
+              "name": "Maintenance due",
+              "icon": "mdi:wrench-clock",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Side brush",
+              "icon": "mdi:fan"
+            },
+            {
+              "type": "gauge",
+              "entity": "sensor.narwal_example_cloud_side_brush_remaining_life",
+              "name": "Remaining life",
+              "min": 0,
+              "max": 100,
+              "needle": true,
+              "severity": {
+                "red": 0,
+                "yellow": 20,
+                "green": 40
+              },
+              "grid_options": {
+                "columns": 12,
+                "rows": 3
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_side_brush_remaining_hours",
+              "name": "Hours remaining",
+              "icon": "mdi:timer-sand",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_side_brush_used_hours",
+              "name": "Hours used",
+              "icon": "mdi:timer-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_cloud_side_brush_scheduled_maintenance_due",
+              "name": "Maintenance due",
+              "icon": "mdi:wrench-clock",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Sensors",
+              "icon": "mdi:radar"
+            },
+            {
+              "type": "gauge",
+              "entity": "sensor.narwal_example_cloud_sensors_remaining_life",
+              "name": "Remaining life",
+              "min": 0,
+              "max": 100,
+              "needle": true,
+              "severity": {
+                "red": 0,
+                "yellow": 20,
+                "green": 40
+              },
+              "grid_options": {
+                "columns": 12,
+                "rows": 3
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_sensors_remaining_hours",
+              "name": "Hours remaining",
+              "icon": "mdi:timer-sand",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_sensors_used_hours",
+              "name": "Hours used",
+              "icon": "mdi:timer-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_cloud_sensors_scheduled_maintenance_due",
+              "name": "Maintenance due",
+              "icon": "mdi:wrench-clock",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "path": "diagnostics",
+      "type": "sections",
+      "max_columns": 2,
+      "icon": "mdi:lan-connect",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Live integration",
+              "icon": "mdi:connection",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_status",
+              "name": "Robot status",
+              "icon": "mdi:robot-vacuum",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              },
+              "state_content": [
+                "state",
+                "last_updated"
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_battery",
+              "name": "Battery",
+              "icon": "mdi:battery",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_live_docked",
+              "name": "Docked",
+              "icon": "mdi:home-import-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.narwal_example_live_problem",
+              "name": "Problem",
+              "icon": "mdi:alert",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_live_error",
+              "name": "Error code",
+              "icon": "mdi:alert-circle-outline",
+              "grid_options": {
+                "columns": 6
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "**Narwal Robot Vacuum** — live telemetry and robot controls.",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Cloud maintenance integration",
+              "icon": "mdi:tools",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_product_id",
+              "name": "Product ID",
+              "icon": "mdi:identifier",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.narwal_example_cloud_last_cloud_cleaning_record",
+              "name": "Latest cloud record",
+              "icon": "mdi:history",
+              "grid_options": {
+                "columns": 12
+              },
+              "tap_action": {
+                "action": "more-info"
+              },
+              "icon_tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "**Narwal – Cloud** — consumables and the latest cloud cleaning record. Use the live integration for robot commands.",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
