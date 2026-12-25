@@ -1,0 +1,7 @@
+# Keep all per-installation entity mappings and rendered dashboards private
+entities.local.json
+dashboard.generated.json
+*.local.json
+.env
+.env.*
+__pycache__/
